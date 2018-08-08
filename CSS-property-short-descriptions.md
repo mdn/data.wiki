@@ -16,13 +16,21 @@ The rationale for doing this is that it makes it much easier for external tools 
 
 This document considers how we might go about presenting the short description in mdn/data, and what the issues with doing this might be.
 
-It's split into two main parts:
+It's split into two parts:
+
+* **Proposal**: this describes what we are proposing to do.
+
+* **Plan**: this describes at a high level which tasks are involved, and steps towards estimates for them.
+
+## Proposal
+
+This section describes what we are planning to do. It's split into two sections:
 
 * **Presenting short descriptions**: this describes the proposed format of short descriptions in mdn/data. This is most likely to be of  interest to potential users of the data.
 
 * **Populating short descriptions**: this describes how we will get the short descriptions into mdn/data and how we will keep it up to date. This is most likely to be of interest to the MDN team who have to implement and maintain this feature.
 
-## Presenting short descriptions
+### Presenting short descriptions
 
 The mdn/data repository describes CSS properties in a [properties.json](https://github.com/mdn/data/blob/master/css/properties.json) file. Each entry contains data about a single CSS property, including its specification status and formal syntax. Here's the entry for `box-shadow`:
 
@@ -73,7 +81,7 @@ The suggestion is to add the short description into this JSON structure:
 }
 ```
 
-### Format
+#### Format
 
 For the initial version we will use HTML, allowing only `<a>`, `<code>`, and `<strong>` tags.
 
@@ -81,13 +89,13 @@ Looking through some short descriptions, I think this will be rich enough.
 
 For notes in browser-compat-data, we use [HTML, restricted to `<a>` and `<code>` elements](https://github.com/mdn/browser-compat-data/blob/master/schemas/compat-data-schema.md#notes), and it has worked quite well.
 
-### Length
+#### Length
 
 The short description will be limited to 120 characters (preferably) or 180 characters (absolutely). This limit applies to the rendered length, not the length of the raw HTML.
 
 The reason for choosing these numbers is that this is what VSCode would like to see here. We should have some limits, and these seem like reasonable ones.
 
-## Populating short descriptions
+### Populating short descriptions
 
 We'll take the short description content from the MDN pages themselves. The MDN platform provides a [`$json` parameter that enables a client to access a page as a JSON object](https://developer.mozilla.org/en-US/docs/MDN/Contribute/Tools/Document_parameters#Document_metadata_resources). This object has a `summary` property, and it is this that we will use for the short description.
 
@@ -114,4 +122,3 @@ There are a few implications of the chosen approach:
 * We will need to make sure that the content returned by `$json.summary` is in good shape. The rules for deriving the summary can be quite complex (summarised [here](https://discourse.mozilla.org/t/proposal-including-css-short-descriptions-in-mdn-data/30500/13)) but at least it's clear that if the `seoSummary` class is used in the page, the result is clear. So we should make sure that `seoSummary` is consistently used in pages and that it contains good content.
 
 * There will be an ongoing burden of running the script and fixing any problems when making a release, especially since we have no way to validate changes to the summary beforehand - that is, if someone changes the Wiki pages to have bad summaries, we will probably only discover this when we try to make a release. Then we'll have to go back and fix the Wiki content before trying again.
-
