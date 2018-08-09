@@ -115,7 +115,7 @@ Whenever we make a new release of mdn/data we will run this script, check the re
 
 We considered an alternative approach, of simply moving the short description content out of the Wiki and into mdn/data, but rejected it for a few reasons. For background, see [this Discourse thread](https://discourse.mozilla.org/t/proposal-including-css-short-descriptions-in-mdn-data/30500/).
 
-There are a few implications of the chosen approach:
+There are a few implications of this approach:
 
 * We will only provide short descriptions in en-US, at least for the time being.
 
