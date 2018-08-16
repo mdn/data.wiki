@@ -16,12 +16,6 @@ The rationale for doing this is that it makes it much easier for external tools 
 
 This document considers how we might go about presenting the short description in mdn/data, and what the issues with doing this might be.
 
-It's split into two parts:
-
-* **Proposal**: this describes what we are proposing to do.
-
-* **Plan**: this describes at a high level which tasks are involved, and steps towards estimates for them.
-
 ## Proposal
 
 This section describes what we are planning to do. It's split into two sections:
