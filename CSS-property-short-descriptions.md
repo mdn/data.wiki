@@ -1,4 +1,4 @@
-The "short description" is the opening sentence or two of a CSS property reference page. It gives a very short overview of the property.
+The "short description" is the opening sentence or two of a CSS property reference page. It gives a very short overview of the property. It's also known as a summary.
 
 It follows a reasonably consistent pattern:
 
@@ -20,7 +20,7 @@ This document considers how we might go about presenting the short description i
 
 This section describes what we are planning to do. It's split into two sections:
 
-* **Presenting short descriptions**: this describes the proposed format of short descriptions in mdn/data. This is most likely to be of  interest to potential users of the data.
+* **Presenting short descriptions**: this describes the proposed format of short descriptions in mdn/data. This is most likely to be of interest to potential users of the data.
 
 * **Populating short descriptions**: this describes how we will get the short descriptions into mdn/data and how we will keep it up to date. This is most likely to be of interest to the MDN team who have to implement and maintain this feature.
 
@@ -71,25 +71,41 @@ The suggestion is to add the short description into this JSON structure:
     "::first-letter"
   ],
   "status": "standard",
-  "shortDescription": "The box-shadow CSS property is used to add shadow effects around an element's frame. You can specify multiple effects separated by commas if you wish to do so. A box shadow is described by X and Y offsets relative to the element, blur and spread radii, and color."
+  "shortDescription": "The <code>box-shadow</code> CSS property is used to add shadow effects around an element's frame. You can specify multiple effects separated by commas if you wish to do so. A box shadow is described by X and Y offsets relative to the element, blur and spread radii, and color."
 }
 ```
 
-#### Format
+#### Format, length, and content
 
-For the initial version we will use HTML, allowing only `<a>`, `<code>`, and `<strong>` tags.
+Short descriptions will be consistent with the following guidelines:
 
-Looking through some short descriptions, I think this will be rich enough.
+* Short descriptions may be formatted with only the HTML tags `<a>`, `<code>`, `<em>`, and `<strong>`.
+* `<a>` tags may use only on the `href` attribute pointing to absolute URLs.
+* Short descriptions must not exceed 180 displayed (rendered) characters. Optimally, they should be 100 to 120 characters.
+* The first sentence should be no more than 150 displayed characters.
+* Short descriptions text should stand alone (e.g., it should not refer to text, images, or other content outside the short description).
+* Short descriptions must not mention support or standards status.
+* Short descriptions should mention relevant keywords and topic areas (e.g., a property that affects layout should mention the word "layout" and perhaps the model in which it applies, such as "grid").
+* Short descriptions should avoid the use of words like "specifies", "defines", or "determines" when the word "sets" is just as good and results in no loss of meaning.
 
-For notes in browser-compat-data, we use [HTML, restricted to `<a>` and `<code>` elements](https://github.com/mdn/browser-compat-data/blob/master/schemas/compat-data-schema.md#notes), and it has worked quite well.
+* Short descriptions should describe, in the active voice, what a CSS property does. "The `some-property` CSS property sets the …" is a good pattern for starting a short description.
+* Short descriptions should contain the name of the CSS property and the phrase "CSS property".
+* Short descriptions should use the word "shorthand" if the property is a shorthand.
 
-#### Length
+See #261 for details on how these guidelines were created.
 
-The short description will be limited to 120 characters (preferably) or 180 characters (absolutely). This limit applies to the rendered length, not the length of the raw HTML.
-
-The reason for choosing these numbers is that this is what VSCode would like to see here. We should have some limits, and these seem like reasonable ones.
 
 ### Populating short descriptions
+
+#### Initial work
+
+* Add short descriptions to the JSON schema and document the change to the schema.
+* Write a script to validate some text against the guidelines above (where practical). This is a precursor to a proper short description linter.
+* Revise MDN page summaries to be suitable as short descriptions according to the guidelines above, add them to the JSON data, and submit them as PRs to be reviewed incrementally (revising the guidelines as needed).
+
+See https://github.com/mdn/data/issues/261#issuecomment-416998882 for more about this work plan.
+
+#### Ongoing maintenance
 
 We'll take the short description content from the MDN pages themselves. The MDN platform provides a [`$json` parameter that enables a client to access a page as a JSON object](https://developer.mozilla.org/en-US/docs/MDN/Contribute/Tools/Document_parameters#Document_metadata_resources). This object has a `summary` property, and it is this that we will use for the short description.
 
