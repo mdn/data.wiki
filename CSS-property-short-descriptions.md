@@ -92,7 +92,7 @@ Short descriptions will be consistent with the following guidelines:
 * Short descriptions should contain the name of the CSS property and the phrase "CSS property".
 * Short descriptions should use the word "shorthand" if the property is a shorthand.
 
-See #261 for details on how these guidelines were created.
+See https://github.com/mdn/data/issues/261 for details on how these guidelines were created.
 
 
 ### Populating short descriptions
